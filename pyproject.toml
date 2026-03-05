@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cognitive-map-hdc"
+version = "0.1.0"
+description = "Unified LRC + WordNet HDC + GC-VSA research framework."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0.0",
+  "nltk>=3.9.1",
+  "networkx>=3.2",
+  "scipy>=1.13.0",
+  "pandas>=2.2.0",
+  "PyYAML>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+gpu = [
+  "torch>=2.2.0",
+]
+
+[project.scripts]
+cognitive-map-hdc = "cognitive_map_hdc.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "full_wordnet: slow full-corpus validation tests",
+]

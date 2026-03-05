@@ -1,0 +1,7 @@
+{
+  "node_count": 2000,
+  "probe_node": "rally.n.02",
+  "probe_relation": "hypernym",
+  "vector_dim": 4096,
+  "local_norm_p95": 1.0003018379211426
+}
